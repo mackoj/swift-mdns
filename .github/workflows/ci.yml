@@ -69,7 +69,11 @@ jobs:
       - name: Build
         run: swift build --build-tests
       - name: Test
-        run: swift test
+        run: swift test --skip MulticastDNSTests
+      # macOS keeps programs off the local network until someone allows them, which nobody can on a runner
+      # (https://github.com/actions/runner-images/issues/10924). Root is exempt.
+      - name: Test on the local network
+        run: sudo swift test --skip-build --filter MulticastDNSTests
       - name: Apple platforms
         # Builds the library for each platform the manifest declares, at its declared deployment target.
         run: |
