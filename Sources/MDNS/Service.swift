@@ -91,8 +91,8 @@ public enum Responder {
 
     /// The reply to `query`, or `nil` when it asks for nothing advertised here.
     ///
-    /// - Parameter isLegacy: the query came from another port than 5353, so from a plain DNS resolver: the reply
-    ///   repeats its identifier and question (RFC 6762, section 6.7).
+    /// `isLegacy` says that the query came from another port than 5353, so from a plain DNS resolver: the reply repeats
+    /// its identifier and question (RFC 6762, section 6.7).
     public static func reply(
         to query: DNSMessage, services: [Service], addresses: [IPAddress], isLegacy: Bool = false
     ) -> DNSMessage? {
